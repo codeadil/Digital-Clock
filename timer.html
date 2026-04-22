@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+    <a href="index.html">Clock</a>
+    <a href="stopwatch.html">Stopwatch</a>
+    <a href="timer.html">Timer</a>
+    <a href="alarm.html">Alarm</a>
+</nav>
+
+<div class="container">
+    <h2>TIMER</h2>
+     <input type="number" id="hours" placeholder="Hours" style="width: 60px;">
+    <input type="number" id="minutes" placeholder="Mins" style="width: 60px;">
+     <input type="number" id="seconds" placeholder="Sec" style="width: 60px;">
+    <div id="timer-display" class="display">00:00:00</div>
+    <div class="controls">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="resetTimer()">Reset</button>
+    </div>
+</div>
+
+<script>
+let countdown;
+const audio = new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg');
+
+function startTimer() {
+    clearInterval(countdown);
+
+    // Get values from all inputs (defaulting to 0 if empty)
+    const hrs = parseInt(document.getElementById('hours').value) || 0;
+    const mins = parseInt(document.getElementById('minutes').value) || 0;
+    const secs = parseInt(document.getElementById('seconds').value) || 0;
+
+    // Convert everything to total seconds
+    let totalSeconds = (hrs * 3600) + (mins * 60) + secs;
+
+    if (totalSeconds <= 0) {
+        alert("Please enter a valid time.");
+        return;
+    }
+
+    countdown = setInterval(() => {
+        totalSeconds--;
+
+        // Calculate hours, minutes, and seconds from the remaining total
+        let h = Math.floor(totalSeconds / 3600);
+        let m = Math.floor((totalSeconds % 3600) / 60);
+        let s = totalSeconds % 60;
+
+        // Update the display with HH:MM:SS format
+        document.getElementById('timer-display').textContent = 
+            `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+        if (totalSeconds <= 0) {
+            clearInterval(countdown);
+            audio.play();
+            alert("Time is up!");
+        }
+    }, 1000);
+}
+
+function resetTimer() {
+    clearInterval(countdown);
+    document.getElementById('timer-display').textContent = "00:00:00";
+    // Clear inputs
+    document.getElementById('hours').value = "";
+    document.getElementById('minutes').value = "";
+    document.getElementById('seconds').value = "";
+}
+</script>
+
+</body>
+</html>

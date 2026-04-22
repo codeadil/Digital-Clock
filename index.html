@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+    <a href="index.html">Clock</a>
+    <a href="stopwatch.html">Stopwatch</a>
+    <a href="timer.html">Timer</a>
+    <a href="alarm.html">Alarm</a>
+</nav>
+
+<div class="container">
+    <div id="date-display" style="font-size: 1.5rem;"></div>
+    <div id="clock" class="display">00:00:00</div>
+    <div id="day-display" style="font-size: 1.2rem; text-transform: uppercase;"></div>
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        const time = now.toLocaleTimeString();
+        const date = now.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+        const day = now.toLocaleDateString(undefined, { weekday: 'long' });
+
+        document.getElementById('clock').textContent = time;
+        document.getElementById('date-display').textContent = date;
+        document.getElementById('day-display').textContent = day;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+</body>
+</html>

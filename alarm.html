@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+    <a href="index.html">Clock</a>
+    <a href="stopwatch.html">Stopwatch</a>
+    <a href="timer.html">Timer</a>
+    <a href="alarm.html">Alarm</a>
+</nav>
+
+<div class="container">
+    <h2>ALARM</h2>
+    <input type="time" id="alarmTime" style="font-size: 1.5rem;">
+    <div id="alarm-status">No alarm set</div>
+    <div class="controls" style="margin-top: 10px;">
+        <button onclick="setAlarm()">Set Alarm</button>
+    </div>
+</div>
+
+<script>
+    let alarmTarget = null;
+
+    function setAlarm() {
+        alarmTarget = document.getElementById('alarmTime').value;
+        document.getElementById('alarm-status').textContent = `Alarm set for ${alarmTarget}`;
+    }
+
+    setInterval(() => {
+        const now = new Date();
+        const currentTime = now.getHours().toString().padStart(2, '0') + ":" + 
+                            now.getMinutes().toString().padStart(2, '0');
+        
+        if (alarmTarget === currentTime) {
+            alert("ALARM RINGING!");
+            alarmTarget = null; // Reset
+            document.getElementById('alarm-status').textContent = "No alarm set";
+        }
+    }, 1000);
+</script>
+</body>
+</html>

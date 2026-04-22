@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+    <a href="index.html">Clock</a>
+    <a href="stopwatch.html">Stopwatch</a>
+    <a href="timer.html">Timer</a>
+    <a href="alarm.html">Alarm</a>
+</nav>
+
+<div class="container">
+    <h2>STOPWATCH</h2>
+    <div id="sw-display" class="display">00:00:00</div>
+    <div class="controls">
+        <button onclick="startSW()">Start</button>
+        <button onclick="stopSW()">Stop</button>
+        <button onclick="resetSW()">Reset</button>
+    </div>
+</div>
+
+<script>
+    let startTime, elapsedTime = 0, timerInterval;
+
+    function startSW() {
+        startTime = Date.now() - elapsedTime;
+        timerInterval = setInterval(() => {
+            elapsedTime = Date.now() - startTime;
+            document.getElementById("sw-display").textContent = timeToString(elapsedTime);
+        }, 10);
+    }
+
+    function stopSW() { clearInterval(timerInterval); }
+
+    function resetSW() {
+        clearInterval(timerInterval);
+        elapsedTime = 0;
+        document.getElementById("sw-display").textContent = "00:00:00";
+    }
+
+    function timeToString(time) {
+        let diffInHrs = time / 3600000;
+        let hh = Math.floor(diffInHrs);
+        let diffInMin = (diffInHrs - hh) * 60;
+        let mm = Math.floor(diffInMin);
+        let diffInSec = (diffInMin - mm) * 60;
+        let ss = Math.floor(diffInSec);
+        return `${hh.toString().padStart(2, '0')}:${mm.toString().padStart(2, '0')}:${ss.toString().padStart(2, '0')}`;
+    }
+</script>
+</body>
+</html>
